@@ -439,6 +439,18 @@ body:has(#workspace:not(.hidden)) header h1:after,body:has(#workspace:not(.hidde
 #cw-enable-push{position:static!important;right:auto!important;bottom:auto!important;box-shadow:none!important;margin:8px 0!important}
 #studioSettings[hidden]{display:none!important}
 #requestForm label{min-width:0}#requestForm input,#requestForm select{min-width:0;max-width:100%}
+</style><style id="studio-contrast-fix">
+#workspace #requestPanel #requestStats button:not(.secondary){background:#19171f!important;background-image:none!important;color:#f0edf5!important;border:1px solid #51485e!important;box-shadow:none!important;text-shadow:none!important}
+#workspace #requestPanel #requestStats button small{color:#e0dce8!important;font-weight:600!important;opacity:1!important;font-size:11px!important}
+#workspace #requestPanel #requestStats button strong{font-size:26px!important;opacity:1!important;text-shadow:none!important}
+#workspace #requestPanel #requestStats button:nth-child(1) strong{color:#e9c58c!important}
+#workspace #requestPanel #requestStats button:nth-child(2) strong{color:#a6dfc8!important}
+#workspace #requestPanel #requestStats button:nth-child(3) strong{color:#f2a8b8!important}
+#workspace #requestPanel #requestStats button:nth-child(1){border-bottom:2px solid #e9c58c!important}
+#workspace #requestPanel #requestStats button:nth-child(2){border-bottom:2px solid #a6dfc8!important}
+#workspace #requestPanel #requestStats button:nth-child(3){border-bottom:2px solid #f2a8b8!important}
+#requestStats,#requestRevenue{position:relative;z-index:2}
+#requestRevenue small,.rq-meta small{color:#c4bdcf!important}
 </style></head><body><header><h1><span>CREATOR</span> <span>WORKSPACE</span></h1><p>クリエイター制作管理システム</p></header><main>
 <section id="setup" class="card hidden"><h2>接続設定が必要です</h2><p id="setupMessage"></p></section>
 <section id="login" class="card hidden"><h2>ログイン</h2><form id="loginForm"><label>メールアドレス<input id="email" type="email" autocomplete="username" required></label><label>パスワード<input id="password" type="password" autocomplete="current-password" required></label><button id="loginButton">ログイン</button></form><p id="loginMessage" class="message hidden" role="status"></p><button type="button" class="linkbutton" id="forgotButton">パスワードを忘れた・初めて設定する</button></section>
