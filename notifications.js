@@ -106,7 +106,7 @@
       try {
         await enablePush();
         button.textContent = '通知登録済み';
-        alert('通知先を登録しました。送信機能の設定後に通知を受信できます。');
+        alert('通知先を登録しました。テスト通知で受信を確認してください。');
       } catch (error) {
         button.textContent = '通知を有効にする';
         alert('通知設定エラー: ' + (error.message || error));
@@ -116,6 +116,7 @@
     });
 
     document.body.appendChild(button);
+    const test=document.createElement('button');test.type='button';test.textContent='テスト通知を送る';test.className='secondary';test.id='cw-test-push';test.onclick=async()=>{test.disabled=true;try{const {data,error}=await db.functions.invoke('request-push',{body:{test:true}});if(error)throw error;if(data?.sent>0)alert('通知サービスへの送信成功：'+data.sent+'件。端末で受信を確認してください。'+(data.failed?' 失敗：'+data.failed+'件':''));else alert(data?.noRecipient?'通知先が未登録です。通知を有効にしてください。':'通知送信に失敗しました。')}catch(e){alert('テスト通知エラー：'+e.message)}finally{test.disabled=false}};const settings=document.getElementById('studioSettings');if(settings)settings.append(test);
   }
 
   if (document.readyState === 'loading') {
